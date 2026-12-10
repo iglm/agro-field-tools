@@ -1,0 +1,77 @@
+# Agro Field Tools — Herramientas de campo
+
+Herramientas sencillas y verificables para el trabajo de campo del ingeniero
+agrónomo, por **Lucas Mateo Tabares Franco**, ingeniero agrónomo
+(Universidad de Caldas), extensionista cafetero en Sevilla, Valle del Cauca,
+Colombia.
+
+Cada herramienta declara la fuente de sus cifras y sus límites. Ninguna cifra
+de este repositorio se inventa: si un número no tiene fuente verificada, la
+herramienta trabaja con parámetros de entrada y ejemplos sintéticos marcados.
+
+## Herramientas
+
+### 1. Calculadora de dosis de ácidos húmicos
+`herramientas/acidos_humicos.py`
+
+Calcula producto para tanque, mezcla por número de plantas y total del ciclo
+de aplicaciones. Rangos predefinidos del libro *Ácidos húmicos y sustancias
+húmicas* (DOI [10.5281/zenodo.24703631](https://doi.org/10.5281/zenodo.24703631)),
+capítulo 7, páginas 119–124:
+
+- Café en vivero: 100 mL en 10 L, 50 mL por planta, 4 aplicaciones cada 15 días.
+- Plátano en vivero: 25 mL/L, 50 mL por planta, 4 o más aplicaciones cada 15 días.
+- Aguacate Hass solo en vivero: 5–15 mL/L; en campo el libro no da base para recomendar.
+- Vivero en drench: 3–25 mL/L. Foliar general: 0,5–3 mL/L.
+- Suelo/drench líquidos: 5–20 L/ha por ciclo, fraccionados.
+
+**Advertencia:** son rangos de la literatura revisada en el libro, dependen de
+la concentración del producto y las dosis entre productos no son
+intercambiables. Verifique etiqueta y concentración, y pruebe primero en un
+lote pequeño.
+
+### 2. Dimensionador de biodigestor en caneca
+`herramientas/biodigestor_caneca.py`
+
+Números del piloto documentado del curso y libro *Producción de biogás en
+caneca para la finca*: caneca de 200 L cargada a 136 L (68 kg de estiércol
+porcino + 68 L de agua, 64 L de cámara de gas), rendimiento de 2,7–4,0 m³ de
+biogás por lote con retención de 15–25 días, 0,040–0,059 m³ por kg de
+estiércol y 1,25 kWh por m³ como referencia eléctrica.
+
+**Límites:** la caneca por lotes es una adaptación didáctica para aprender,
+no el estándar domiciliario FAO. La retención depende de la temperatura y la
+dilución exacta se ajusta según la materia seca del estiércol fresco.
+
+### 3. Sondeo de broca y roya en café
+`herramientas/sondeo_broca_roya.py`
+
+Calcula broca (%), incidencia de roya (%) y severidad promedio (%) sobre la
+muestra contada en campo. Los datos de ejemplo son **sintéticos**, inventados
+para probar el cálculo: nunca se publican datos reales de caficultores. La
+interpretación agronómica depende del contexto del lote y de la recomendación
+técnica vigente.
+
+## Uso
+
+Sin dependencias, solo Python 3:
+
+```bash
+python3 herramientas/acidos_humicos.py
+python3 herramientas/biodigestor_caneca.py
+python3 herramientas/sondeo_broca_roya.py
+python3 -m unittest discover -s pruebas -v
+```
+
+## Conocimiento profundo
+
+Estas herramientas son la punta práctica. El conocimiento completo vive en los
+libros y cursos del autor:
+
+- Web: [lucasmateo.cloud](https://lucasmateo.cloud)
+- Libros con DOI en Zenodo, por ejemplo *Ácidos húmicos y sustancias húmicas*:
+  [10.5281/zenodo.24703631](https://doi.org/10.5281/zenodo.24703631)
+
+## Licencia
+
+MIT — Lucas Mateo Tabares Franco, 2026. Ver [LICENSE](LICENSE).
