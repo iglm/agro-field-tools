@@ -75,3 +75,26 @@ libros y cursos del autor:
 ## Licencia
 
 MIT — Lucas Mateo Tabares Franco, 2026. Ver [LICENSE](LICENSE).
+
+<!-- ecosistema-lucas-mateo-2026-12-10 -->
+## Ecosistema de Lucas Mateo Tabares Franco
+
+Estas herramientas son una pieza del ecosistema público de
+**Lucas Mateo Tabares Franco**:
+
+- [finca-bean-ledger](https://github.com/iglm/finca-bean-ledger) — Finca
+  Cafetera, el libro digital de la finca: labores, recolección, ventas,
+  inventario y costo por arroba.
+- [lucas-mateo-books-catalog](https://github.com/iglm/lucas-mateo-books-catalog)
+  — catálogo abierto y versionado de los libros del autor, con DOI
+  verificado en Zenodo.
+- [agent-ops-verification](https://github.com/iglm/agent-ops-verification)
+  — herramientas de verificación y gobierno de agentes de IA.
+- Web del autor: [lucasmateo.cloud](https://lucasmateo.cloud)
+
+## Uso y mantenimiento
+
+Las usa el autor en campo y se enlazan desde sus libros, cursos y web
+como punta práctica gratuita. Se actualizan en la misma misión que corrige
+una ficha, una dosis con fuente o un cálculo: ninguna cifra cambia sin
+fuente verificada y condición declarada.
