@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agro-field-tools"
+version = "0.1.0"
+description = "Servidor MCP de herramientas de campo verificables: ácidos húmicos, biodigestor en caneca y sondeo broca/roya, con fuente y DOI. Cero dependencias."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Lucas Mateo Tabares Franco" }]
+keywords = ["mcp", "agricultura", "cafe", "acidos-humicos", "biodigestor", "broca", "roya"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://lucasmateo.cloud"
+Repository = "https://github.com/iglm/agro-field-tools"
+
+[project.scripts]
+agro-field-tools = "agro_field_tools.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
