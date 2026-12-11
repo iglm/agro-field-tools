@@ -1,63 +1,28 @@
-"""Utilidades de sondeo de broca y roya en café.
+"""Compatibilidad: la lógica vive en src/agro_field_tools/sondeo_broca_roya.py.
 
-Método de cálculo (porcentajes directos sobre la muestra contada):
-
-- Broca (%): frutos brocados / frutos totales contados x 100.
-- Incidencia de roya (%): hojas con roya / hojas totales contadas x 100.
-- Severidad de roya (%): promedio de la severidad estimada por hoja
-  afectada, según la escala que use el evaluador en campo.
-
-Los datos de ejemplo de este repositorio son SINTÉTICOS, inventados para
-probar el cálculo. Nunca se publican datos reales de caficultores.
-La interpretación agronómica (umbrales y decisiones de manejo) depende del
-contexto del lote y de la recomendación técnica vigente; esta herramienta
-solo calcula los porcentajes de la muestra.
+Este shim conserva el uso directo histórico
+(``python3 herramientas/sondeo_broca_roya.py`` y los imports de pruebas/) sin
+duplicar cifras: importa el módulo canónico del paquete.
 """
 
+import os
+import sys
 
-def porcentaje(parte, total):
-    """Porcentaje de una parte sobre el total contado."""
-    if total <= 0:
-        raise ValueError("El total contado debe ser mayor que cero.")
-    if parte < 0 or parte > total:
-        raise ValueError("La parte debe estar entre 0 y el total.")
-    return parte / total * 100.0
+sys.path.insert(
+    0, os.path.join(os.path.dirname(__file__), "..", "src")
+)
 
+from agro_field_tools.sondeo_broca_roya import *  # noqa: F401,F403
+from agro_field_tools import sondeo_broca_roya as _canonico
 
-def broca_porcentaje(frutos_brocados, frutos_totales):
-    return porcentaje(frutos_brocados, frutos_totales)
-
-
-def roya_incidencia_porcentaje(hojas_con_roya, hojas_totales):
-    return porcentaje(hojas_con_roya, hojas_totales)
-
-
-def roya_severidad_promedio(severidades_por_hoja):
-    """Promedio de severidades estimadas por hoja afectada (lista en %)."""
-    valores = list(severidades_por_hoja)
-    if not valores:
-        raise ValueError("Se necesita al menos una hoja evaluada.")
-    if any(v < 0 or v > 100 for v in valores):
-        raise ValueError("Cada severidad debe estar entre 0 y 100.")
-    return sum(valores) / len(valores)
-
-
-def resumen_sondeo(frutos_brocados, frutos_totales,
-                   hojas_con_roya, hojas_totales, severidades=()):
-    """Resumen del sondeo con los tres indicadores."""
-    resumen = {
-        "broca_pct": broca_porcentaje(frutos_brocados, frutos_totales),
-        "roya_incidencia_pct": roya_incidencia_porcentaje(
-            hojas_con_roya, hojas_totales
-        ),
-    }
-    if severidades:
-        resumen["roya_severidad_promedio_pct"] = roya_severidad_promedio(
-            severidades
-        )
-    return resumen
-
+# Reexporta también los nombres que no entran por ``import *``.
+globals().update(
+    {k: v for k, v in vars(_canonico).items() if not k.startswith("__")}
+)
 
 if __name__ == "__main__":
-    # Ejemplo SINTÉTICO, no es un lote real.
-    print(resumen_sondeo(12, 500, 45, 300, [5, 10, 15, 20]))
+    import runpy
+    import warnings
+
+    warnings.filterwarnings("ignore", category=RuntimeWarning)
+    runpy.run_module("agro_field_tools.sondeo_broca_roya", run_name="__main__")

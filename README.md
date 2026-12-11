@@ -1,5 +1,7 @@
 # Agro Field Tools — Herramientas de campo
 
+<!-- mcp-name: cloud.lucasmateo/agro-field-tools -->
+
 Herramientas sencillas y verificables para el trabajo de campo del ingeniero
 agrónomo, por **Lucas Mateo Tabares Franco**, ingeniero agrónomo
 (Universidad de Caldas), extensionista cafetero en Sevilla, Valle del Cauca,
@@ -62,6 +64,56 @@ python3 herramientas/biodigestor_caneca.py
 python3 herramientas/sondeo_broca_roya.py
 python3 -m unittest discover -s pruebas -v
 ```
+
+## Servidor MCP
+
+Las tres herramientas también se exponen como servidor MCP (stdio,
+JSON-RPC, cero dependencias, Python ≥ 3.11) para que cualquier cliente
+MCP —Claude, VS Code/Copilot, Cursor u otro— las invoque como
+herramientas, conservando fuente/DOI y advertencias en cada respuesta:
+
+- `humicos_predefinidos`, `humicos_producto_para_tanque`,
+  `humicos_mezcla_para_plantas`, `humicos_total_ciclo`
+- `biodigestor_biogas_por_carga`, `biodigestor_canecas_para_flujo_diario`
+- `sondeo_broca_roya_resumen`
+
+Instalación desde este repositorio (aún no está publicado en PyPI ni
+en el registro MCP; `server.json` es el borrador de la ficha):
+
+```bash
+pip install git+https://github.com/iglm/agro-field-tools
+agro-field-tools   # habla MCP por stdin/stdout
+```
+
+Ejemplo de configuración en un cliente MCP:
+
+```json
+{
+  "mcpServers": {
+    "agro-field-tools": {
+      "command": "agro-field-tools"
+    }
+  }
+}
+```
+
+Sin instalar, desde un clon del repositorio:
+
+```json
+{
+  "mcpServers": {
+    "agro-field-tools": {
+      "command": "python3",
+      "args": ["-m", "agro_field_tools"],
+      "env": {"PYTHONPATH": "/ruta/al/clon/agro-field-tools/src"}
+    }
+  }
+}
+```
+
+La lógica canónica vive en `src/agro_field_tools/`; los scripts de
+`herramientas/` son compatibilidad para el uso directo de siempre y
+no duplican cifras.
 
 ## Conocimiento profundo
 
