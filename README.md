@@ -1,15 +1,33 @@
-# Agro Field Tools — Herramientas de campo
+<p align="center"><img src="assets/readme-hero.svg" alt="Agro Field Tools — Lucas Mateo Tabares Franco" width="100%"></p>
+
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/agro-field-tools) [![Last commit](https://img.shields.io/github/last-commit/iglm/agro-field-tools?style=flat-square&color=f59e0b)](https://github.com/iglm/agro-field-tools/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+
+<p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
+
+# Agro Field Tools
+
+Herramientas sencillas y verificables para el trabajo de campo: cada cifra declara su fuente y sus límites; si un número no tiene fuente verificada, se trabaja con parámetros y ejemplos sintéticos marcados.
 
 <!-- mcp-name: cloud.lucasmateo/agro-field-tools -->
 
-Herramientas sencillas y verificables para el trabajo de campo del ingeniero
-agrónomo, por **Lucas Mateo Tabares Franco**, ingeniero agrónomo
-(Universidad de Caldas), extensionista cafetero en Sevilla, Valle del Cauca,
-Colombia.
+## Arquitectura en una mirada
 
-Cada herramienta declara la fuente de sus cifras y sus límites. Ninguna cifra
-de este repositorio se inventa: si un número no tiene fuente verificada, la
-herramienta trabaja con parámetros de entrada y ejemplos sintéticos marcados.
+```mermaid
+flowchart LR
+  A["📚 Libro / fuente con DOI"] --> B["🧮 Cálculo trazable"]
+  C["🌱 Datos de la finca"] --> B
+  B --> D["⚠️ Límites y advertencias"]
+  D --> E["✅ Decisión de campo"]
+```
+
+## Qué incluye
+
+| Herramienta | Uso | Respaldo |
+|---|---|---|
+| Ácidos húmicos | Dosis por tanque, planta y ciclo | Libro con DOI |
+| Biodigestor en caneca | Dimensionamiento del piloto | Curso y libro |
+| Broca y roya | Sondeo sanitario en café | Método declarado |
+| Servidor MCP | Las mismas herramientas para IA | `server.json` |
 
 ## Herramientas
 
