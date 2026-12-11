@@ -168,3 +168,64 @@ Las usa el autor en campo y se enlazan desde sus libros, cursos y web
 como punta práctica gratuita. Se actualizan en la misma misión que corrige
 una ficha, una dosis con fuente o un cálculo: ninguna cifra cambia sin
 fuente verificada y condición declarada.
+
+## 🔀 Flujos de trabajo
+
+Estos tres diagramas muestran de dónde sale cada cifra, cómo se usa una
+herramienta en campo paso a paso y cómo se verifica que ningún número
+cambie sin fuente declarada.
+
+### 1. Arquitectura
+
+La lógica vive una sola vez en `src/agro_field_tools/`; los scripts de
+`herramientas/` y el servidor MCP la exponen sin duplicar cifras, y cada
+respuesta viaja con su fuente, sus límites y sus advertencias.
+
+```mermaid
+flowchart LR
+  A["📚 Libro con DOI, curso o método declarado"] --> B["🧮 Lógica canónica en src/agro_field_tools"]
+  C["🌱 Datos medidos en la finca"] --> B
+  D["🧪 Ejemplos sintéticos marcados"] --> B
+  B --> E["💻 Scripts de herramientas en Python"]
+  B --> F["🧩 Servidor MCP para inteligencias artificiales"]
+  E --> G["📋 Resultado con fuente y advertencias"]
+  F --> G
+  G --> H["✅ Decisión de campo informada"]
+```
+
+### 2. Flujo de trabajo y uso paso a paso
+
+```mermaid
+flowchart TD
+  A["1. Elegir la herramienta según la tarea"] --> B{"¿Qué necesitas calcular?"}
+  B -->|Dosis| C["Ácidos húmicos: tanque, plantas y ciclo"]
+  B -->|Biogás| D["Biodigestor en caneca: carga y canecas"]
+  B -->|Sanidad| E["Sondeo de broca y roya sobre la muestra"]
+  C --> F["2. Reunir los datos de tu finca"]
+  D --> F
+  E --> F
+  F --> G["3. Ejecutar el script o invocar el MCP"]
+  G --> H["4. Leer el resultado con límites y advertencias"]
+  H --> I["5. Probar primero en un lote pequeño"]
+  I --> J["6. Ajustar y aplicar con criterio técnico"]
+```
+
+### 3. Verificación y calidad
+
+Ninguna cifra cambia sin fuente verificada y condición declarada; lo que
+no tiene fuente se trabaja con parámetros y ejemplos sintéticos marcados,
+nunca con datos reales de caficultores.
+
+```mermaid
+flowchart TD
+  A["📥 Cifra nueva o corrección propuesta"] --> B{"¿Tiene fuente verificada con DOI, capítulo o método?"}
+  B -->|No| X["⚠️ Marcar como parámetro o ejemplo sintético"]
+  B -->|Sí| C["📝 Actualizar solo la lógica canónica"]
+  X --> C
+  C --> D["🧪 Ejecutar las pruebas con unittest"]
+  D --> E{"¿Pasan las pruebas y el ejemplo sintético?"}
+  E -->|No| Y["↩️ Corregir en la fuente del cálculo"]
+  Y --> D
+  E -->|Sí| F["👀 Revisar advertencias, límites y etiqueta del producto"]
+  F --> G["✅ Publicar con la fuente citada"]
+```
