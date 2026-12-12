@@ -1,0 +1,27 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  herramientas:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Ejecutar pruebas de las herramientas y el servidor MCP
+        run: python -m unittest discover -s pruebas -v
+      - name: Comprobar los scripts directos con datos sintéticos
+        run: |
+          python herramientas/acidos_humicos.py
+          python herramientas/biodigestor_caneca.py
+          python herramientas/sondeo_broca_roya.py

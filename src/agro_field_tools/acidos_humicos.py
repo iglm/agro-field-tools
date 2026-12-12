@@ -10,6 +10,21 @@ Verifique siempre la etiqueta, la concentración y haga prueba en lote pequeño
 antes de aplicar en todo el cultivo.
 """
 
+import math as _math
+
+
+def _exigir_finito(*valores):
+    """Rechaza NaN e infinitos: una cifra no finita no es un dato de campo.
+
+    Sin este control, ``nan`` supera toda comparación (``nan < 0`` es
+    falso) y el cálculo devuelve ``nan``/``inf`` en silencio, que en
+    campo se lee como un número más. Regla de la casa: si no se sabe,
+    se declara; jamás se entrega una cifra inventada por la aritmética.
+    """
+    for v in valores:
+        if not _math.isfinite(v):
+            raise ValueError("Los valores deben ser números finitos.")
+
 # Rangos del capítulo 7 del libro (DOI 10.5281/zenodo.24703631).
 PREDEFINIDOS = {
     "cafe_vivero": {
@@ -57,6 +72,7 @@ PREDEFINIDOS = {
 
 def producto_para_tanque(dosis_ml_por_litro, litros_tanque):
     """Mililitros de producto para preparar un tanque a la dosis dada."""
+    _exigir_finito(dosis_ml_por_litro, litros_tanque)
     if dosis_ml_por_litro < 0 or litros_tanque < 0:
         raise ValueError("La dosis y el volumen no pueden ser negativos.")
     return dosis_ml_por_litro * litros_tanque
@@ -69,6 +85,7 @@ def mezcla_para_plantas(num_plantas, ml_por_planta, dosis_ml_por_litro):
     Ejemplo café vivero: 1000 plantas x 50 mL = 50 L de mezcla;
     a 10 mL/L son 500 mL de producto.
     """
+    _exigir_finito(num_plantas, ml_por_planta, dosis_ml_por_litro)
     if num_plantas < 0 or ml_por_planta < 0 or dosis_ml_por_litro < 0:
         raise ValueError("Los valores no pueden ser negativos.")
     litros_mezcla = num_plantas * ml_por_planta / 1000.0
@@ -80,6 +97,7 @@ def mezcla_para_plantas(num_plantas, ml_por_planta, dosis_ml_por_litro):
 
 def total_ciclo(ml_producto_por_aplicacion, aplicaciones):
     """Producto total del ciclo completo de aplicaciones."""
+    _exigir_finito(ml_producto_por_aplicacion, aplicaciones)
     if ml_producto_por_aplicacion < 0 or aplicaciones < 0:
         raise ValueError("Los valores no pueden ser negativos.")
     return ml_producto_por_aplicacion * aplicaciones

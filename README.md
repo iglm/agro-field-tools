@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme-hero.svg" alt="Agro Field Tools — Lucas Mateo Tabares Franco" width="100%"></p>
 
-<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/agro-field-tools) [![Last commit](https://img.shields.io/github/last-commit/iglm/agro-field-tools?style=flat-square&color=f59e0b)](https://github.com/iglm/agro-field-tools/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/agro-field-tools) [![Pruebas](https://github.com/iglm/agro-field-tools/actions/workflows/pruebas.yml/badge.svg)](https://github.com/iglm/agro-field-tools/actions/workflows/pruebas.yml) [![Last commit](https://img.shields.io/github/last-commit/iglm/agro-field-tools?style=flat-square&color=f59e0b)](https://github.com/iglm/agro-field-tools/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
 
 <p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
 
@@ -168,6 +168,29 @@ Las usa el autor en campo y se enlazan desde sus libros, cursos y web
 como punta práctica gratuita. Se actualizan en la misma misión que corrige
 una ficha, una dosis con fuente o un cálculo: ninguna cifra cambia sin
 fuente verificada y condición declarada.
+
+## Reglas de hierro y plantilla de cifra nueva
+
+Este repositorio se rige por las reglas de hierro de la casa de
+**Lucas Mateo Tabares Franco**: sin prueba no hay completado (toda cifra
+nueva entra con su prueba pasando en CI); si no se sabe, se consulta antes
+de inventar (lo no verificado se marca [por verificar] o se trabaja como
+parámetro, nunca como recomendación); el error se admite primero en el
+mensaje de corrección; lo corregido no se repite porque se vuelve prueba
+el mismo día —así entraron, por ejemplo, el rechazo de valores `NaN` e
+infinitos, que antes se propagaban en silencio—; y jamás secretos en
+archivos. La licencia es MIT.
+
+Toda cifra que entre o cambie usa esta plantilla fija, sin excepción:
+
+```text
+Cifra: [valor + unidad + rango si aplica]
+Fuente: [libro/curso/método, DOI que resuelve, capítulo y páginas |
+         [por verificar] si aún no tiene fuente]
+Condiciones: [concentración, etapa, temperatura u otra que la limite]
+Límites: [qué NO garantiza y qué debe probar el usuario en lote pequeño]
+Prueba: [nombre de la prueba en pruebas/ que la fija y pasa en CI]
+```
 
 ## 🔀 Flujos de trabajo
 

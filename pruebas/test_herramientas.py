@@ -82,5 +82,25 @@ class TestSondeo(unittest.TestCase):
             sondeo.broca_porcentaje(600, 500)
 
 
+class TestValoresNoFinitos(unittest.TestCase):
+    """NaN/inf no son datos de campo: se rechazan, no se propagan."""
+
+    def test_nan_e_inf_rechazados_en_las_tres_herramientas(self):
+        nan, inf = float("nan"), float("inf")
+        casos = [
+            lambda: ah.producto_para_tanque(nan, 10),
+            lambda: ah.mezcla_para_plantas(100, 50, inf),
+            lambda: ah.total_ciclo(500, nan),
+            lambda: bio.biogas_por_carga(inf),
+            lambda: bio.energia_kwh(nan),
+            lambda: bio.canecas_para_flujo_diario(68, inf),
+            lambda: sondeo.broca_porcentaje(nan, 500),
+            lambda: sondeo.roya_severidad_promedio([5, nan]),
+        ]
+        for caso in casos:
+            with self.assertRaises(ValueError):
+                caso()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,21 @@ y la dilución exacta sigue en ajuste según materia seca del estiércol fresco.
 Estos números dimensionan un piloto para aprender, no garantizan producción.
 """
 
+import math as _math
+
+
+def _exigir_finito(*valores):
+    """Rechaza NaN e infinitos: una cifra no finita no es un dato de campo.
+
+    Sin este control, ``nan`` supera toda comparación (``nan < 0`` es
+    falso) y el cálculo devuelve ``nan``/``inf`` en silencio, que en
+    campo se lee como un número más. Regla de la casa: si no se sabe,
+    se declara; jamás se entrega una cifra inventada por la aritmética.
+    """
+    for v in valores:
+        if not _math.isfinite(v):
+            raise ValueError("Los valores deben ser números finitos.")
+
 CANECA_LITROS = 200.0
 CARGA_ESTIERCOL_KG = 68.0
 CARGA_AGUA_LITROS = 68.0
@@ -30,6 +45,7 @@ RETENCION_DIAS_MAX = 25
 
 def biogas_por_carga(kg_estiercol):
     """Rango de biogás (m3) esperado de una carga de estiércol."""
+    _exigir_finito(kg_estiercol)
     if kg_estiercol < 0:
         raise ValueError("La carga no puede ser negativa.")
     return (
@@ -40,6 +56,7 @@ def biogas_por_carga(kg_estiercol):
 
 def energia_kwh(m3_biogas):
     """Energía eléctrica de referencia para un volumen de biogás."""
+    _exigir_finito(m3_biogas)
     if m3_biogas < 0:
         raise ValueError("El volumen no puede ser negativo.")
     return m3_biogas * KWH_POR_M3
@@ -51,6 +68,7 @@ def canecas_para_flujo_diario(kg_estiercol_dia, retencion_dias):
     Cada caneca recibe 68 kg por carga y esa carga ocupa la caneca durante
     toda la retención. Es una estimación de planificación del piloto.
     """
+    _exigir_finito(kg_estiercol_dia, retencion_dias)
     if kg_estiercol_dia < 0 or retencion_dias <= 0:
         raise ValueError("Flujo no negativo y retención mayor que cero.")
     import math

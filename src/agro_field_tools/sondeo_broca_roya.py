@@ -15,8 +15,25 @@ solo calcula los porcentajes de la muestra.
 """
 
 
+import math as _math
+
+
+def _exigir_finito(*valores):
+    """Rechaza NaN e infinitos: una cifra no finita no es un dato de campo.
+
+    Sin este control, ``nan`` supera toda comparación (``nan < 0`` es
+    falso) y el cálculo devuelve ``nan``/``inf`` en silencio, que en
+    campo se lee como un número más. Regla de la casa: si no se sabe,
+    se declara; jamás se entrega una cifra inventada por la aritmética.
+    """
+    for v in valores:
+        if not _math.isfinite(v):
+            raise ValueError("Los valores deben ser números finitos.")
+
+
 def porcentaje(parte, total):
     """Porcentaje de una parte sobre el total contado."""
+    _exigir_finito(parte, total)
     if total <= 0:
         raise ValueError("El total contado debe ser mayor que cero.")
     if parte < 0 or parte > total:
@@ -35,6 +52,7 @@ def roya_incidencia_porcentaje(hojas_con_roya, hojas_totales):
 def roya_severidad_promedio(severidades_por_hoja):
     """Promedio de severidades estimadas por hoja afectada (lista en %)."""
     valores = list(severidades_por_hoja)
+    _exigir_finito(*valores)
     if not valores:
         raise ValueError("Se necesita al menos una hoja evaluada.")
     if any(v < 0 or v > 100 for v in valores):
