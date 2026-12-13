@@ -252,3 +252,16 @@ flowchart TD
   E -->|Sí| F["👀 Revisar advertencias, límites y etiqueta del producto"]
   F --> G["✅ Publicar con la fuente citada"]
 ```
+
+
+## Estado, uso y privacidad (revisión 2026-12-13)
+
+**Qué hace:** Herramientas de campo verificables: ácidos húmicos, biodigestor en caneca y sondeo broca/roya — Lucas Mateo Tabares Franco
+
+**Estado:** activo y en mantenimiento por la casa; revisión de documentación del 2026-12-13.
+
+**Uso:** seguir *Uso*; cada calculadora se valida con el dato de campo antes de aplicar una dosis.
+
+**Privacidad:** sin claves, tokens, credenciales ni datos personales u operativos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro.
+
+**Autor:** Lucas Mateo Tabares Franco.
